@@ -371,4 +371,37 @@ export const apis: ApiEntry[] = [
       ],
     },
   },
+  {
+    id: 'melega-space-catalogue',
+    name: 'Melega Space Public Read API',
+    description: 'Public beta catalogue of documented Melega Space read endpoints.',
+    longDescription:
+      'This catalogue lists read endpoints and their access requirements. Attribution and reasonable non-commercial polling apply.',
+    category: 'crypto',
+    tags: ['web3', 'developer metadata', 'public beta'],
+    auth: 'none',
+    pricing: 'free',
+    https: true,
+    cors: 'yes',
+    docsUrl: 'https://melega.space/developers',
+    website: 'https://melega.space',
+    difficulty: 'easy',
+    useCases: ['Inspect available read endpoints before building an integration.'],
+    sampleRequest: {
+      method: 'GET',
+      url: 'https://melega.space/api/public/platform/catalogue',
+    },
+    sampleResponse: {
+      status: 200,
+      body: { schema_version: '1.0.0', surface: 'platform_api_catalogue' },
+    },
+    apiTranslator: {
+      whatItDoes: 'Lists documented Melega Space read endpoints and tells you how to access them.',
+      dataReturned: 'Endpoint descriptions, access requirements, and caching guidance.',
+      buildWith: ['A local reference of available endpoints for a non-commercial prototype.'],
+      whenNotToUse: 'The beta catalogue does not establish access to authenticated actions or commercial use.',
+      authExplained: 'This example GET needs no API key. Check each listed endpoint for its own requirements.',
+      scenarios: ['Fetch the catalogue, then inspect the access requirements before using a listed endpoint.'],
+    },
+  },
 ];
